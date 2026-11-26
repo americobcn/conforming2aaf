@@ -8,6 +8,33 @@ nonisolated enum EngineEvent: Sendable {
     case result(EngineResult)
     case error(String)
 
+    /// Like `decode`, but a line that breaks the protocol becomes an `.error` instead of being lost.
+    static func parse(line: Data) -> EngineEvent {
+        do {
+            return try decode(line: line)
+        } catch {
+            let start = String(decoding: line, as: UTF8.self).prefix(120)
+            return .error("Respuesta del motor ilegible (\(reason(for: error))): \(start)")
+        }
+    }
+
+    /// Names the offending field, e.g. «falta el campo clips.0.note».
+    private static func reason(for error: Error) -> String {
+        func field(_ path: [any CodingKey]) -> String {
+            path.map { $0.intValue.map(String.init) ?? $0.stringValue }.joined(separator: ".")
+        }
+        return switch error {
+        case DecodingError.keyNotFound(let key, let context):
+            "falta el campo \(field(context.codingPath + [key]))"
+        case DecodingError.typeMismatch(_, let context):
+            "tipo inesperado en el campo \(field(context.codingPath))"
+        case DecodingError.valueNotFound(_, let context):
+            "campo vacío: \(field(context.codingPath))"
+        default:
+            "no es un evento JSON válido"
+        }
+    }
+
     static func decode(line: Data) throws -> EngineEvent {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase

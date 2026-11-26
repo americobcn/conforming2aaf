@@ -119,6 +119,8 @@ python -m conform2aaf inspect|convert LISTA [--media DIR]… [--no-recursive] [-
 
 Salida: una línea JSON por evento en stdout: `progress {stage, message}`, `warning {message}`, `report {timeline{name, rate, start_tc, picture, tracks}, counts, clips[{id, track, name, record_in, record_out, source_in, channel, scene, take, tape, status, note, file, candidates}]}`, `result {output, clips_written, clips_skipped, media_dir, media_files, media_bytes}`, `error {message}`.
 
+La app no descarta ninguna línea: si una no se puede decodificar (no es JSON, o falta un campo o cambia de tipo), la muestra como error, con el campo afectado y el principio de la línea (`EngineEvent.parse`).
+
 `audioconv --in FICHERO [--channel N] [--gain-db G] [--out RUTA|-]`: escribe PCM 24 bits empaquetado little-endian y, en stderr, `{"frames","channels","clipped","peak"}`.
 
 ## 9. Compatibilidad con Pro Tools (verificada, 26.4.1)

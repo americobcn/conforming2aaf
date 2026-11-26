@@ -50,9 +50,7 @@ nonisolated struct EngineClient: Sendable {
                     let stderrTask = Task.detached { err.fileHandleForReading.readDataToEndOfFile() }
                     for try await line in out.fileHandleForReading.bytes.lines {
                         guard let data = line.data(using: .utf8), !data.isEmpty else { continue }
-                        if let event = try? EngineEvent.decode(line: data) {
-                            continuation.yield(event)
-                        }
+                        continuation.yield(EngineEvent.parse(line: data))
                     }
                     process.waitUntilExit()
                     let stderr = String(decoding: await stderrTask.value, as: UTF8.self)

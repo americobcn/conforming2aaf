@@ -14,7 +14,7 @@
 - Entrada: EDL CMX3600, XML de Premiere/FCP7 (xmeml), FCPXML y `.fcpxmld`, en **modo imagen** por defecto: se conforma el sonido directo de cada corte de imagen, una pista por canal; incluye las secuencias anidadas de Premiere (cámara + WAV sincronizado). Las pistas de audio de la lista solo con «Lista de imagen: No» o si no hay cortes.
 - Enlace clip ↔ WAV por nombre, TC (solape parcial), **fecha y hora del nombre del clip**, cinta (también cinta con forma de fecha: `26Y10M28`) y escena/toma (iXML o `bext`); descarte de candidatos de otro día; elección manual de los dudosos.
 - Salida: AAF con precisión de muestra; medios enlazados, copiados junto al AAF o embebidos; WAV polifónicos partidos a mono con identidad única por canal; float de 32 bits convertido a PCM 24 bits con AudioToolbox (bajada de nivel de los canales que pasan de 0 dBFS, máximo 6 dB).
-- Interfaz: tabla de enlace, filtros, «Nueva importación» (⇧⌘N), nombres de salida que no sobrescriben.
+- Interfaz: tabla de enlace, filtros, «Nueva importación» (⇧⌘N), nombres de salida que no sobrescriben; las respuestas del motor que no se pueden leer se muestran como error.
 
 **Pendiente** (detalle en SPECS.md §11): leer AAF y sesiones de Pro Tools, escribir XML/FCPXML, MXF/vídeo → WAV, remuestreo, reenlazado, reajuste tras cambios de imagen, atmósferas y tablero de ajedrez, canales prioritarios y alineación por forma de onda.
 
